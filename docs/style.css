@@ -1,14 +1,316 @@
-:root { color-scheme: light dark; --akzent: #1f5fbf; --text: #10161c; --grund: #f8fafb; --linie: #d5dde3; }
-@media (prefers-color-scheme: dark) { :root { --akzent: #8db4f0; --text: #eef2f5; --grund: #14191f; --linie: #2b343d; } }
+/* Gestaltung übernommen vom NAS Player (brandocz.github.io/nas-player), Farben an Spesenfix angepasst (Akzent #0A63E0). */
+:root { color-scheme: light dark; --akzent: #0a5ad0; --text: #10161c; --grund: #f8fafb; --linie: #d5dde3; }
+@media (prefers-color-scheme: dark) { :root { --akzent: #7ab4ff; --text: #eef2f5; --grund: #14191f; --linie: #2b343d; } }
 body { margin: 0; background: var(--grund); color: var(--text); font: 17px/1.55 -apple-system, "SF Pro Text", system-ui, sans-serif; }
 main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
 h1 { font-size: 2rem; line-height: 1.2; } h2 { margin-top: 2.2rem; font-size: 1.25rem; }
 a { color: var(--akzent); } nav { display: flex; gap: 1.2rem; flex-wrap: wrap; padding-bottom: 1rem; border-bottom: 1px solid var(--linie); }
 footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--linie); font-size: .9rem; opacity: .8; }
+.logo { display: block; max-width: 18rem; margin: 1rem 0 1.5rem; }
+
 .lang { margin-left: auto; font-size: .9rem; } .lang a[aria-current] { font-weight: 700; text-decoration: none; }
+
+.store a { display: inline-block; padding: .6rem 1.1rem; border-radius: .8rem; background: var(--akzent); color: var(--grund); font-weight: 600; text-decoration: none; }
+code { font-size: .92em; word-break: break-all; }
+
+main.home { max-width: 54rem; }
+.hero { text-align: center; padding: 1.2rem 0 .4rem; }
+.hero .logo { margin: 1rem auto 1.2rem; max-width: 13rem; }
+.hero h1 { font-size: clamp(2rem, 7vw, 3.2rem); margin: .2rem 0 .8rem; letter-spacing: -.02em; }
+.hero .lead { font-size: 1.15rem; max-width: 38rem; margin: 0 auto 1.6rem; }
+.hero .store { margin: 0; }
+.hero .store a { font-size: 1.1rem; padding: .8rem 1.7rem; }
+.badges { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.3rem 0 0; padding: 0; list-style: none; }
+.badges li { padding: .25rem .85rem; border: 1px solid var(--linie); border-radius: 99px; font-size: .9rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 1.2rem 0; padding: 0; list-style: none; }
+.cards li { padding: 1rem 1.1rem; border: 1px solid var(--linie); border-radius: 1rem; background: color-mix(in srgb, var(--akzent) 7%, var(--grund)); }
+.cards h3 { margin: .1rem 0 .4rem; font-size: 1.05rem; color: var(--akzent); }
+.cards p { margin: 0; font-size: .98rem; }
+main.home > h2 { margin-top: 2.6rem; }
+
+.shots { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.6rem 0 .8rem; margin: 0 -1.25rem; padding-left: 1.25rem; padding-right: 1.25rem; scrollbar-width: thin; scroll-padding-left: 1.25rem; }
+.shots img { flex: 0 0 auto; height: 27rem; width: auto; border-radius: 1.4rem; border: 1px solid var(--linie); scroll-snap-align: start; }
+@media (max-width: 40rem) { .shots img { height: 22rem; } }
+
+/* Startseite im Stil der App-Store-Produktseite */
+main.home { max-width: 64rem; }
+.appheader { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem 2rem; padding: 2.4rem 0 1.6rem; }
+.appicon { width: 9rem; height: 9rem; border-radius: 22.4%; box-shadow: 0 6px 24px rgba(16, 22, 28, .18); }
+.appheader h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -.02em; }
+.appheader .sub { margin: .4rem 0 0; font-size: 1.2rem; max-width: 34rem; opacity: .9; }
+.appheader .store { margin: 1rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; }
+.appheader .store a { font-size: 1.05rem; padding: .7rem 1.5rem; }
+.appheader .note { font-size: .9rem; opacity: .75; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); border-top: 1px solid var(--linie); border-bottom: 1px solid var(--linie); margin-top: .8rem; }
+.facts div { padding: 1rem .6rem; text-align: center; border-right: 1px solid var(--linie); }
+.facts div:last-child { border-right: 0; }
+.facts span { display: block; font-size: .72rem; letter-spacing: .06em; opacity: .7; }
+.facts strong { display: block; font-size: 1.15rem; margin-top: .25rem; }
+.preview { position: relative; margin-top: 2.4rem; }
+.preview > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.previewhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.previewhead h2 { margin: 0; font-size: 1.6rem; }
+.seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: .7rem; background: color-mix(in srgb, var(--akzent) 14%, var(--grund)); }
+.seg label { cursor: pointer; padding: .55rem 1.2rem; min-height: 1.4rem; border-radius: .55rem; font-weight: 600; font-size: .95rem; }
+#dev-iphone:checked ~ .previewhead label[for="dev-iphone"], #dev-ipad:checked ~ .previewhead label[for="dev-ipad"],
+#dev-carplay:checked ~ .previewhead label[for="dev-carplay"] { background: var(--grund); box-shadow: 0 1px 3px rgba(16, 22, 28, .25); }
+.preview > input:focus-visible ~ .previewhead .seg { outline: 2px solid var(--akzent); outline-offset: 2px; }
+.preview .line, .preview .shots { display: none; }
+.preview .line { margin: .8rem 0 0; opacity: .85; max-width: 44rem; }
+#dev-iphone:checked ~ .line-iphone, #dev-ipad:checked ~ .line-ipad, #dev-carplay:checked ~ .line-carplay { display: block; }
+#dev-iphone:checked ~ .shots-iphone, #dev-ipad:checked ~ .shots-ipad, #dev-carplay:checked ~ .shots-carplay { display: flex; }
+.preview .shots { margin: 0; padding: 1.4rem 0 .8rem; }
+.shots-ipad img { height: 24rem; }
+.desc { display: flex; flex-wrap: wrap; gap: 2.4rem 3rem; margin-top: 1rem; }
+.desc > div { flex: 1 1 18rem; min-width: 0; }
+.desc > div:first-child { flex: 2 1 28rem; }
+.featlist, .guidelist { padding-left: 1.2rem; }
+.guidelist { list-style: none; padding: 0; }
+.guidelist li { margin: .5rem 0; }
+@media (max-width: 40rem) { .appicon { width: 6.5rem; height: 6.5rem; } .facts div { border-right: 0; } }
+
+/* Statusleiste und Überzug oben/unten in Safari: auf der Startseite im Blau des Kopfbereichs, nicht Weiß */
+html:has(.heroband) { background-color: #0b5fd6; }
+
+/* Startseite: erster Bildschirm (Entwurf „Hero“, 17.11.2026)
+   Der hellere Blauton füllt immer mindestens den ganzen Bildschirm (svh = sichtbare Höhe in Safari). */
+:root { --headh: 3.75rem; }
+.heroband { position: relative; background: linear-gradient(165deg, #0b5fd6 0%, #0a4fb4 45%, #083a85 100%); color: #fff; --pad: clamp(1.25rem, 6vw, 7.5rem); --headh: 3.75rem; }
+/* Blau bis zur vollen Bildschirmhöhe (lvh, auch unter der schwebenden Safari-Leiste); der Inhalt bleibt in der sichtbaren Höhe (svh). */
+.heroband.homeA { min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; overflow-x: hidden; overflow-x: clip; }
+.heroband a { color: #fff; text-decoration: none; }
+.heroband a:hover { text-decoration: underline; }
+.heroband a:focus-visible, .heroband summary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 6px; }
+.heroband ul { list-style: none; margin: 0; padding: 0; }
+.heroband nav { border-bottom: 0; padding: 0; flex-wrap: nowrap; }
+.hero-inner { flex: 1; display: flex; flex-direction: column; box-sizing: border-box; padding: 0 max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left)); }
+
+/* Kopfzeile: immer eine Zeile */
+.sitehead { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--headh); }
+.brand { flex: none; white-space: nowrap; display: flex; align-items: center; gap: .65rem; font-weight: 700; font-size: 1.15rem; letter-spacing: -.01em; }
+.brand img { width: 2.25rem; height: 2.25rem; border-radius: 22%; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+.mainnav { display: flex; align-items: center; gap: clamp(1rem, 2.2vw, 2.25rem); font-weight: 500; font-size: clamp(.875rem, 1.05vw, 1rem); }
+.navlinks, .lang-inline, .lang-pop { display: none; }
+.navlinks { gap: inherit; white-space: nowrap; }
+.lang-inline { gap: .125rem; padding: .25rem; border-radius: 999px; background: rgba(4, 24, 60, .32); border: 1px solid rgba(255, 255, 255, .22); font-size: .85rem; font-weight: 600; }
+.lang-inline a { display: block; padding: .4rem .65rem; border-radius: 999px; }
+.lang-inline a[aria-current], .chips a[aria-current] { background: #fff; color: #083a85; }
+.heroband .lang-inline a[aria-current], .heroband .chips a[aria-current] { color: #083a85; }
+.lang-pop { position: relative; }
+.lang-pop summary, .menu-pop summary { list-style: none; cursor: pointer; }
+.lang-pop summary::-webkit-details-marker, .menu-pop summary::-webkit-details-marker { display: none; }
+.lang-pop summary { display: flex; align-items: center; gap: .45rem; min-height: 44px; box-sizing: border-box; padding: 0 .85rem 0 1rem; border-radius: 999px; background: rgba(4, 24, 60, .32); border: 1px solid rgba(255, 255, 255, .28); font-size: .85rem; font-weight: 600; }
+.lang-pop summary::after { content: ""; width: .4rem; height: .4rem; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: translateY(-.1rem) rotate(45deg); }
+.lang-pop[open] summary::after { transform: translateY(.1rem) rotate(-135deg); }
+.lang-pop ul { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 20; width: 14rem; box-sizing: border-box; padding: .4rem; border-radius: 1rem; background: #062c66; border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 20px 50px rgba(0, 0, 0, .5); }
+.lang-pop li a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; box-sizing: border-box; padding: 0 .75rem; border-radius: .6rem; font-weight: 600; }
+.lang-pop li a[aria-current] { background: rgba(255, 255, 255, .16); }
+.lang-pop .code { font-size: .8rem; opacity: .7; }
+.menu-pop summary { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -.6rem; }
+.menu-pop .iconclose, .menu-pop[open] .iconopen { display: none; }
+.menu-pop[open] .iconclose { display: block; }
+.menu-panel { position: absolute; left: 0; right: 0; bottom: 0; top: var(--headh); z-index: 30; overflow: auto; padding: .5rem max(var(--pad), env(safe-area-inset-right)) 1.5rem max(var(--pad), env(safe-area-inset-left)); background: linear-gradient(175deg, #0b5ccc 0%, #08408f 100%); }
+.menu-panel .links a { display: flex; align-items: center; justify-content: space-between; min-height: 56px; font-size: 1.25rem; font-weight: 600; border-bottom: 1px solid rgba(255, 255, 255, .16); }
+.menu-panel .links svg { opacity: .7; }
+.langhead { margin: 1.75rem 0 0; font-size: .8rem; font-weight: 600; letter-spacing: .06em; color: #d6e6ff; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem !important; }
+.chips a { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; box-sizing: border-box; padding: 0 .9rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35); font-weight: 600; }
+@media (min-width: 800px) and (min-height: 521px) {
+  :root, .heroband { --headh: 4.5rem; }
+  .brand { font-size: 1.3rem; }
+  .brand img { width: 2.5rem; height: 2.5rem; }
+  .menu-pop { display: none; }
+  .navlinks { display: flex; }
+  .lang-pop { display: block; }
+}
+@media (min-width: 1100px) and (min-height: 521px) {
+  .lang-pop { display: none; }
+  .lang-inline { display: flex; }
+}
+
+@media (max-width: 999px) { .heroband { --pad: clamp(1.25rem, 4vw, 2.5rem); } }
+/* Schmale Kopfleiste der Unterseiten: bleibt oben stehen, gleiche Bausteine wie die Startseite */
+html { scroll-padding-top: 5.5rem; }
+.heroband.slim { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background-color: #0b5fd6; background-image: linear-gradient(90deg, rgba(11, 95, 214, 0) 0%, rgba(8, 58, 133, .55) 100%); box-shadow: 0 2px 14px rgba(3, 18, 45, .25); }
+.heroband.slim .hero-inner { flex: none; }
+.heroband.slim { padding-top: env(safe-area-inset-top, 0px); }
+/* feste Kopfleiste (Safari färbt Leisten nach festen Elementen): Platz im Fluss schaffen, Anker nicht überdecken */
+body:has(.heroband.slim) { box-sizing: border-box; min-height: 100vh; min-height: 100lvh; padding-top: calc(var(--headh) + env(safe-area-inset-top, 0px)); }
+html:has(.heroband.slim) { scroll-padding-top: calc(var(--headh) + 1rem + env(safe-area-inset-top, 0px)); }
+.heroband.slim .menu-panel { position: fixed; top: calc(var(--headh) + env(safe-area-inset-top, 0px)); }
+/* Startseite: Kopfleiste fest am oberen Rand (Safari färbt die Statusleiste nach diesem Element) */
+.heroband.homeA .sitehead { min-height: calc(var(--headh) + env(safe-area-inset-top, 0px)); position: fixed; top: 0; left: 0; right: 0; z-index: 40; box-sizing: border-box; padding: env(safe-area-inset-top, 0px) max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left)); background: #0b5fd6; }
+.heroband.homeA .hero-inner { padding-top: calc(var(--headh) + env(safe-area-inset-top, 0px)); }
+.heroband.homeA .menu-panel { position: fixed; top: calc(var(--headh) + env(safe-area-inset-top, 0px)); }
+.navlinks a[aria-current="page"], .menu-panel .links a[aria-current="page"] { text-decoration: underline; text-underline-offset: .45em; text-decoration-thickness: 2px; }
+/* Inhalt: Text links, Bilder rechts; unter 900 px untereinander */
+.herogrid { flex: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 2rem clamp(1.5rem, 3vw, 3rem); padding: 1rem 0 1.5rem; }
+.herotext { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(1.1rem, 1.6vw, 1.9rem); min-width: 0; }
+.heroband h1 { margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: .98; font-size: max(2.4rem, min(5.2vw, 6rem, calc(45vw / (var(--chars) * .56)))); }
+.heroband .lead { margin: 0; line-height: 1.5; color: #eaf2ff; font-size: clamp(1.0625rem, 1.38vw, 1.5rem); max-width: 40rem; }
+.getit { margin: .2rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.appbadge { display: block; line-height: 0; }
+.appbadge img { display: block; width: auto; height: clamp(3rem, 2.6vw + 1rem, 4rem); }
+.getit .note { font-size: .9rem; color: #eaf2ff; }
+.heroshots { position: relative; isolation: isolate; display: flex; justify-content: center; align-items: flex-start; padding-bottom: 1rem; }
+.heroshots::before { content: ""; position: absolute; z-index: -1; inset: 0 -15% -10% -15%; background: radial-gradient(circle, rgba(120, 175, 255, .42) 0%, rgba(120, 175, 255, 0) 62%); }
+.heroshots img { width: min(clamp(11rem, 18vw, 21.5rem), calc((100svh - 15rem) / 2.45)); height: auto; aspect-ratio: 600 / 1303; object-fit: cover; border-radius: clamp(1.4rem, 2.1vw, 2.5rem); box-shadow: 0 26px 60px rgba(3, 18, 45, .45); }
+.heroshots img + img { margin: clamp(2rem, 4.5vw, 4.6rem) 0 0 -1.2rem; }
+@media (max-width: 899px) {
+  .herogrid { grid-template-columns: minmax(0, 1fr); align-content: space-evenly; justify-items: start; gap: 1.5rem; padding-top: .75rem; }
+  .heroband h1 { font-size: max(2rem, min(10.8vw, 4rem, calc((100vw - 2.5rem) / (var(--chars) * .56)))); line-height: 1; }
+  .heroband .lead { font-size: clamp(1rem, 2.3vw, 1.2rem); max-width: 37.5rem; }
+  .heroshots { justify-self: center; }
+  .heroshots img { width: min(clamp(9rem, 28vw, 14.5rem), 19svh); }
+}
+@media (max-width: 599px) and (min-height: 641px), (min-width: 600px) and (max-width: 899px) and (min-height: 641px) and (max-height: 1000px) {
+  .heroband.homeA { height: 100vh; height: calc(100svh - .25rem); min-height: 0; }
+  .hero-inner, .herogrid { min-height: 0; }
+  .herogrid { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; padding-bottom: 0; }
+  .heroshots { min-height: 0; overflow: hidden; align-self: stretch; }
+}
+@media (max-width: 599px) and (max-height: 640px) { .heroshots { max-height: 20rem; overflow: hidden; } }
+@media (max-width: 599px) {
+  .heroshots { justify-self: stretch; }
+  .heroshots img { width: min(44vw, 12rem); }
+  .heroshots img + img { margin-top: 1.25rem; margin-left: 1rem; }
+}
+
+/* Leiste unten: Vorteile in Pillen, Pfeil zu den Funktionen */
+.herostrip { display: flex; align-items: center; gap: 1rem; box-sizing: border-box; padding: 1.25rem max(var(--pad), env(safe-area-inset-right)) max(1.5rem, calc(env(safe-area-inset-bottom) + 1rem)) max(var(--pad), env(safe-area-inset-left)); background: rgba(4, 24, 60, .2); border-top: 1px solid rgba(255, 255, 255, .18); }
+.pills { flex: 1; display: flex; flex-wrap: wrap; gap: .6rem .75rem; }
+.pills li { display: inline-flex; align-items: center; gap: .5rem; padding: .65em 1.3em; background: rgba(4, 24, 60, .4); border: 1px solid rgba(255, 255, 255, .32); border-radius: 999px; font-size: clamp(.875rem, .9vw, 1.0625rem); font-weight: 600; }
+.pills svg { width: 1.1em; height: 1.1em; flex: none; }
+.scrollcue { display: flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .4); background: rgba(4, 24, 60, .3); }
+@media (max-width: 899px) { .pills { justify-content: center; } .scrollcue { display: none; } .herostrip { padding-top: .75rem; padding-bottom: .75rem; } }
+@media (max-width: 599px) {
+  .herostrip { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+  .pills { justify-content: center; flex-wrap: wrap; gap: .5rem .75rem; }
+  .pills li { padding: 0; background: none; border: 0; font-size: .78rem; gap: .35rem; white-space: nowrap; }
+  .pills li:nth-child(n+4) { display: none; }
+}
+
+@media (max-width: 359px) {
+  .heroshots img { width: 40vw; }
+  .heroshots img + img { margin-left: .5rem; }
+}
+
+/* Breite, aber niedrige Fenster (z. B. iPad quer in Safari mit Leiste): kompakter */
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 700px) {
+  :root, .heroband { --headh: 3.25rem; }
+  .herostrip { padding-top: .9rem; }
+  .heroband h1 { font-size: max(2.2rem, min(4.4vw, 3.4rem, calc(45vw / (var(--chars) * .56)))); }
+  .heroband .lead { font-size: 1rem; }
+  .herotext { gap: .9rem; }
+  .appbadge img { height: 2.75rem; }
+  .herogrid { padding-bottom: .5rem; }
+}
+
+/* Smartphone quer: sehr niedrig, daher kompakt und ohne Leiste */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root, .heroband { --headh: 3rem; }
+  .brand { font-size: 1rem; }
+  .brand img { width: 1.75rem; height: 1.75rem; }
+  .herogrid { grid-template-columns: minmax(0, 1fr) auto; align-content: center; justify-items: stretch; gap: 1.5rem; padding: .25rem 0 0; }
+  .herotext { gap: .6rem; }
+  .heroband h1 { font-size: max(1.6rem, min(2.125rem, 4.6vw, calc(40vw / (var(--chars) * .56)))); line-height: 1; }
+  .heroband .lead { font-size: .875rem; max-width: 24rem; }
+  .appbadge img { height: 2.5rem; }
+  .getit .note { display: none; }
+  .heroshots { justify-self: end; align-self: stretch; overflow: hidden; max-height: calc(100svh - var(--headh)); padding: .5rem .9rem 0; }
+  .heroshots::before { inset: 0; }
+  .heroshots img { width: 9.4rem; border-radius: 1.5rem; }
+  .heroshots img + img { margin-top: 1.5rem; margin-left: -.9rem; }
+  .herostrip { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.threescreens > h2 { margin: 0 0 .4rem; font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -.015em; }
+.threescreens .sub { margin: 0 0 1.6rem; opacity: .85; max-width: 40rem; }
+.devcard { display: flex; flex-wrap: wrap; gap: 1.6rem; padding: 1.6rem; margin-bottom: 1.6rem; border: 1px solid var(--linie); border-radius: 1.6rem; background: color-mix(in srgb, var(--akzent) 5%, var(--grund)); }
+.devtext { flex: 1 1 16rem; min-width: 0; }
+.devlabel { font-size: .8rem; letter-spacing: .08em; font-weight: 700; color: var(--akzent); }
+.devtext h3 { margin: .4rem 0 .7rem; font-size: 1.6rem; line-height: 1.15; }
+.devtext p { margin: 0; line-height: 1.55; }
+.devcard .shots { flex: 2 1 26rem; min-width: 0; margin: 0; padding: 0 0 .5rem; gap: 1rem; }
+.devcard .shots img { height: 24rem; width: auto; border-radius: 1.2rem; }
+.devcard .shots-ipad img { height: 19rem; }
+.steps { margin-top: 3rem; }
+.steps h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -.015em; margin: 0 0 1.2rem; }
+.steps ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.2rem; list-style: none; margin: 0; padding: 0; }
+.steps li { padding: 1.4rem; border-radius: 1.2rem; background: color-mix(in srgb, var(--akzent) 9%, var(--grund)); }
+.steps .num { display: block; font-size: 2.2rem; font-weight: 700; color: var(--akzent); }
+.steps h3 { margin: .2rem 0 .5rem; font-size: 1.2rem; }
+.steps li p { margin: 0 0 .5rem; line-height: 1.5; }
+.steps .req { margin-top: 1.2rem; font-size: .95rem; opacity: .85; }
+@media (max-width: 40rem) { .devcard { padding: 1rem; } .devcard .shots img { height: 19rem; } }
+
+/* Lange Wörter in Überschriften (z. B. „Datenschutzerklärung“) auf sehr schmalen Geräten trennen */
+main h1, main h2 { overflow-wrap: break-word; hyphens: manual; }
+@media (max-width: 359px) { main h1, main h2 { hyphens: auto; } }
+
+/* Unterkante des ersten Bildschirms wie bei N26: Handy: der helle Inhalt beginnt mit gerader Kante und schaut über Safaris unterer Leiste hervor (Höhe oben). Tablet und Desktop: der erste Bereich füllt den ganzen Bildschirm, unten nichts Weißes. */
+@media (min-width: 700px) and (min-height: 700px) { .heroband.homeA { height: 100vh; height: 100lvh; min-height: 100vh; min-height: 100lvh; } }
+
+/* Seitenfuß wie bei n26.com: heller Block mit Linkgruppen, darunter dunkler Fuß */
+.sitefoot { margin-top: 3rem; padding: 0; border: 0; opacity: 1; font-size: .95rem; }
+.sitefoot a { color: inherit; text-decoration: none; }
+.sitefoot a:hover { text-decoration: underline; }
+.foot-in { margin: 0 auto; padding: 0 max(clamp(1.25rem, 6vw, 7.5rem), env(safe-area-inset-right)) 0 max(clamp(1.25rem, 6vw, 7.5rem), env(safe-area-inset-left)); box-sizing: border-box; }
+.foot-top { background: color-mix(in srgb, var(--akzent) 9%, var(--grund)); border-radius: 1.75rem 1.75rem 0 0; padding: .75rem 0; }
+.fg { border-bottom: 1px solid var(--linie); }
+.fg:last-child { border-bottom: 0; }
+.fg summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; font-weight: 700; font-size: 1.05rem; letter-spacing: .02em; text-transform: uppercase; cursor: pointer; list-style: none; }
+.fg summary::-webkit-details-marker { display: none; }
+.fg summary::after { content: ""; width: .55rem; height: .55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-.15rem); transition: transform .15s; }
+.fg[open] summary::after { transform: rotate(-135deg); }
+.fg ul { list-style: none; margin: 0; padding: 0 0 .9rem; }
+.fg li a { display: block; padding: .5rem 0; }
+.foot-bottom { background: #083a85; color: #eaf2ff; padding: 1.5rem 0 max(2rem, env(safe-area-inset-bottom)); }
+.foot-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.foot-icons { display: flex; gap: 1rem; }
+.foot-icons a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; }
+.foot-icons a:hover { background: rgba(255, 255, 255, .12); }
+.foot-bottom hr { border: 0; border-top: 1px solid rgba(255, 255, 255, .22); margin: 1.25rem 0; }
+.foot-legal { margin: 0; font-size: .82rem; line-height: 1.5; color: #c8dcff; }
+@media (prefers-color-scheme: dark) { .foot-top { background: color-mix(in srgb, var(--akzent) 12%, var(--grund)); } .foot-bottom { background: #052652; } }
+@media (min-width: 700px) {
+  .foot-top { padding: 2.5rem 0; }
+  .foot-top .foot-in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .fg { border: 0; }
+  .fg summary { min-height: 0; margin-bottom: .75rem; pointer-events: none; font-size: .85rem; opacity: .75; }
+  .fg summary::after { display: none; }
+}
+/* Hintergrund hinter der Seite (auch unter Safaris unterer Leiste und beim Überziehen) hat die Farbe des Fußes */
+html:has(.sitefoot) { background-color: #083a85; }
+@media (prefers-color-scheme: dark) { html:has(.sitefoot) { background-color: #052652; } }
+body:has(.sitefoot) { background: linear-gradient(to bottom, var(--grund) calc(100% - 8rem), #083a85 calc(100% - 8rem)); }
+@media (prefers-color-scheme: dark) { body:has(.sitefoot) { background: linear-gradient(to bottom, var(--grund) calc(100% - 8rem), #052652 calc(100% - 8rem)); } }
+
+
+/* ---- Spesenfix: Ergänzungen ---- */
+.lead { font-size: 1.12rem; }
+main > .lead { opacity: .9; }
+.note { font-size: .92rem; opacity: .8; }
 table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
 th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--linie); vertical-align: top; }
 th { font-weight: 600; }
-code { font: .9em ui-monospace, "SF Mono", Menlo, monospace; background: color-mix(in srgb, var(--linie) 50%, transparent); padding: .1em .3em; border-radius: 4px; }
+@media (max-width: 40rem) { table { display: block; overflow-x: auto; } }
+code { font: .9em ui-monospace, "SF Mono", Menlo, monospace; background: color-mix(in srgb, var(--linie) 50%, transparent); padding: .1em .3em; border-radius: 4px; word-break: normal; overflow-wrap: anywhere; }
 h3 { margin-top: 1.6rem; font-size: 1.05rem; }
-nav { font-size: .95rem; }
+main li { margin: .3rem 0; }
+/* Knopf zur TestFlight-Einladung, solange die App nicht im App Store ist */
+.tfbutton { display: inline-flex !important; align-items: center; gap: .8rem; padding: .7rem 1.4rem .7rem 1.1rem; border-radius: 14px; background: #fff; color: #083a85 !important; box-shadow: 0 10px 30px rgba(3, 18, 45, .35); line-height: 1.15; }
+.tfbutton:hover { text-decoration: none !important; background: #eef4ff; }
+.tfbutton span { display: flex; flex-direction: column; }
+.tfbutton strong { font-size: 1.15rem; }
+.tfbutton small { font-size: .8rem; font-weight: 600; opacity: .75; }
+.tfbutton svg { width: 26px; height: 26px; flex: none; }
+/* Startseite: Funktionskarten, Abschnitt Testphase */
+.feat > h2 { margin: 0 0 .4rem; font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -.015em; }
+.feat .sub { margin: 0 0 1.2rem; opacity: .85; max-width: 40rem; }
+.cards li { margin: 0; }
+.cards p a { white-space: nowrap; }
+.beta { margin-top: 3rem; padding: 1.6rem; border-radius: 1.4rem; border: 1px solid var(--linie); background: color-mix(in srgb, var(--akzent) 6%, var(--grund)); }
+.beta h2 { margin-top: 0; }
+.notfound { text-align: center; padding-top: 4rem; }
+.notfound .appicon { width: 6rem; height: 6rem; }
