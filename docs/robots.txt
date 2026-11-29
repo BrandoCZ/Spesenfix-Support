@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brandocz.github.io/Spesenfix-Support/sitemap.xml
