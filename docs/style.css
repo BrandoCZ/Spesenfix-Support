@@ -245,7 +245,8 @@ html:has(.heroband.slim) { scroll-padding-top: calc(var(--headh) + 1rem + env(sa
 @media (max-width: 40rem) { .devcard { padding: 1rem; } .devcard .shots img { height: 19rem; } }
 
 /* Lange Wörter in Überschriften (z. B. „Datenschutzerklärung“) auf sehr schmalen Geräten trennen */
-main h1, main h2 { overflow-wrap: break-word; hyphens: auto; }
+main h1, main h2 { overflow-wrap: break-word; hyphens: manual; }
+@media (max-width: 359px) { main h1, main h2 { hyphens: auto; } }
 
 /* Unterkante des ersten Bildschirms wie bei N26: Handy: der helle Inhalt beginnt mit gerader Kante und schaut über Safaris unterer Leiste hervor (Höhe oben). Tablet und Desktop: der erste Bereich füllt den ganzen Bildschirm, unten nichts Weißes. */
 @media (min-width: 700px) and (min-height: 700px) { .heroband.homeA { height: 100vh; height: 100lvh; min-height: 100vh; min-height: 100lvh; } }
